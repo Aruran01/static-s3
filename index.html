@@ -3,318 +3,299 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Velocity Sports | Premium News & Highlights</title>
+    <title>Braap! | 2-Stroke Culture</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        :root {
+            --primary: #f59e0b;
+            --secondary: #ef4444;
+            --dark: #0f172a;
+        }
         
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0f172a;
+            background-color: var(--dark);
             color: #f8fafc;
         }
 
-        .glass-card {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        .font-marker {
+            font-family: 'Permanent Marker', cursive;
         }
 
-        .gradient-text {
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-image {
-            background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.9)), 
-                        url('https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&q=80&w=1600');
+        .hero-gradient {
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9)), 
+                        url('https://images.unsplash.com/photo-1558981403-c5f91cbba527?q=80&w=2070&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
         }
 
-        .hover-lift {
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        .bike-card:hover .bike-img {
+            transform: scale(1.05);
         }
 
-        .hover-lift:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        .smoke-effect {
+            animation: drift 10s infinite linear;
+            opacity: 0.1;
+        }
+
+        @keyframes drift {
+            from { transform: translateX(-10%) translateY(0); }
+            to { transform: translateX(10%) translateY(-20px); }
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 4px;
         }
     </style>
 </head>
-<body>
+<body class="custom-scrollbar">
 
     <!-- Navigation -->
-    <nav class="sticky top-0 z-50 glass-card px-6 py-4">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="text-2xl font-800 tracking-tighter flex items-center gap-2">
-                <i class="fas fa-bolt text-sky-400"></i>
-                <span class="font-bold">VELOCITY<span class="text-sky-400">SPORTS</span></span>
-            </div>
-            
-            <div class="hidden md:flex gap-8 font-medium text-sm uppercase tracking-wider">
-                <a href="#" class="hover:text-sky-400 transition">Football</a>
-                <a href="#" class="hover:text-sky-400 transition">Basketball</a>
-                <a href="#" class="hover:text-sky-400 transition">Formula 1</a>
-                <a href="#" class="hover:text-sky-400 transition">Tennis</a>
-            </div>
-
-            <div class="flex items-center gap-4">
-                <button class="p-2 hover:bg-slate-700 rounded-full transition">
-                    <i class="fas fa-search"></i>
-                </button>
-                <button class="bg-sky-500 hover:bg-sky-400 text-white px-5 py-2 rounded-full text-sm font-bold transition">
-                    GO PRO
-                </button>
+    <nav class="fixed w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-amber-500 text-3xl">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5"/><path d="M12 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><circle cx="12" cy="15" r="1"/></svg>
+                    </span>
+                    <span class="font-marker text-2xl tracking-tighter text-white">TWO-SMOKE<span class="text-amber-500">LABS</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 font-bold text-sm uppercase tracking-widest">
+                    <a href="#home" class="hover:text-amber-500 transition">Garage</a>
+                    <a href="#tech" class="hover:text-amber-500 transition">The Tech</a>
+                    <a href="#events" class="hover:text-amber-500 transition">Races</a>
+                    <a href="#contact" class="bg-amber-500 text-black px-6 py-2 rounded-full hover:bg-white transition">Join Club</a>
+                </div>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header class="hero-image h-[70vh] flex items-center justify-center text-center px-6">
-        <div class="max-w-3xl">
-            <span class="bg-sky-500/20 text-sky-400 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-6 inline-block border border-sky-500/30">
-                Breaking News
-            </span>
-            <h1 class="text-5xl md:text-7xl font-800 mb-6 leading-tight">
-                Beyond the <span class="gradient-text">Scoreboard</span>
-            </h1>
-            <p class="text-lg text-slate-300 mb-8 max-w-xl mx-auto">
-                In-depth analysis, exclusive interviews, and real-time updates from the world's biggest arenas.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <button class="bg-sky-500 hover:bg-sky-400 px-8 py-4 rounded-xl font-bold transition flex items-center justify-center gap-2">
-                    Watch Live <i class="fas fa-play text-xs"></i>
-                </button>
-                <button class="bg-white/10 hover:bg-white/20 px-8 py-4 rounded-xl font-bold transition backdrop-blur-md">
-                    Read the Daily Digest
-                </button>
+    <section id="home" class="hero-gradient min-h-screen flex items-center pt-20 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <h2 class="text-amber-500 font-bold tracking-[0.3em] uppercase mb-4">Pure Combustion</h2>
+                <h1 class="text-6xl md:text-8xl font-black mb-6 leading-none">
+                    SMELLS LIKE <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-red-500">TEAM SPIRIT</span>
+                </h1>
+                <p class="text-xl text-slate-300 mb-8 max-w-xl">
+                    Nothing beats the crisp crackle and the scent of premix in the morning. We celebrate the screaming powerbands and the mechanical purity of the 2-stroke engine.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button class="bg-amber-500 text-black px-8 py-4 rounded-lg font-bold hover:scale-105 transition shadow-lg shadow-amber-500/20">Explore Machines</button>
+                    <button class="border border-slate-700 hover:bg-slate-800 px-8 py-4 rounded-lg font-bold transition">Watch Reels</button>
+                </div>
             </div>
         </div>
-    </header>
+        <!-- Decorative "Smoke" -->
+        <div class="absolute inset-0 smoke-effect pointer-events-none">
+            <div class="absolute top-1/2 left-1/4 w-96 h-96 bg-white rounded-full blur-[100px] opacity-20"></div>
+            <div class="absolute top-1/3 right-1/4 w-64 h-64 bg-slate-400 rounded-full blur-[80px] opacity-10"></div>
+        </div>
+    </section>
 
-    <!-- Live Scores Ticker -->
-    <section class="py-10 bg-slate-900 border-y border-slate-800 overflow-x-auto whitespace-nowrap scrollbar-hide">
-        <div class="max-w-7xl mx-auto flex gap-6 px-6">
-            <!-- Score Card -->
-            <div class="min-w-[250px] glass-card p-4 rounded-xl flex flex-col gap-2">
-                <div class="flex justify-between text-xs text-slate-400 font-bold uppercase">
-                    <span>Premier League</span>
-                    <span class="text-red-500 flex items-center gap-1"><i class="fas fa-circle text-[8px]"></i> 82'</span>
-                </div>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold">Arsenal</span>
-                    <span class="text-2xl font-bold">2</span>
-                </div>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold">Man City</span>
-                    <span class="text-2xl font-bold text-slate-500">1</span>
-                </div>
+    <!-- Stats Section -->
+    <section class="bg-slate-900 py-20 border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-4xl font-black text-white mb-2">12,000</div>
+                <div class="text-slate-500 uppercase text-xs tracking-widest font-bold">Max RPM</div>
             </div>
-            
-            <div class="min-w-[250px] glass-card p-4 rounded-xl flex flex-col gap-2">
-                <div class="flex justify-between text-xs text-slate-400 font-bold uppercase">
-                    <span>NBA</span>
-                    <span>Final</span>
-                </div>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold">Lakers</span>
-                    <span class="text-2xl font-bold text-slate-500">102</span>
-                </div>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold">Warriors</span>
-                    <span class="text-2xl font-bold">118</span>
-                </div>
+            <div>
+                <div class="text-4xl font-black text-amber-500 mb-2">32:1</div>
+                <div class="text-slate-500 uppercase text-xs tracking-widest font-bold">Premix Ratio</div>
             </div>
+            <div>
+                <div class="text-4xl font-black text-white mb-2">500+</div>
+                <div class="text-slate-500 uppercase text-xs tracking-widest font-bold">Members</div>
+            </div>
+            <div>
+                <div class="text-4xl font-black text-amber-500 mb-2">∞</div>
+                <div class="text-slate-500 uppercase text-xs tracking-widest font-bold">The Braap</div>
+            </div>
+        </div>
+    </section>
 
-            <div class="min-w-[250px] glass-card p-4 rounded-xl flex flex-col gap-2">
-                <div class="flex justify-between text-xs text-slate-400 font-bold uppercase">
-                    <span>Champions League</span>
-                    <span>21:00 Today</span>
+    <!-- The Machines -->
+    <section id="machines" class="py-24 px-4 bg-slate-950">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-16">
+                <div>
+                    <h2 class="text-amber-500 font-bold uppercase tracking-widest mb-2">Featured Rides</h2>
+                    <h3 class="text-4xl font-black">LEGENDARY MACHINES</h3>
                 </div>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold">Real Madrid</span>
-                    <span class="text-xl font-bold text-slate-600">vs</span>
-                </div>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold">Bayern Munich</span>
-                    <span></span>
-                </div>
+                <a href="#" class="text-slate-400 hover:text-white underline hidden md:block">View All Inventory</a>
             </div>
 
-            <div class="min-w-[250px] glass-card p-4 rounded-xl flex flex-col gap-2">
-                <div class="flex justify-between text-xs text-slate-400 font-bold uppercase">
-                    <span>F1 - Q3</span>
-                    <span class="text-sky-400">Live</span>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Bike 1 -->
+                <div class="bike-card group bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 transition-all hover:border-amber-500/50">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?q=80&w=1000&auto=format&fit=crop" alt="Dirt Bike" class="bike-img w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded text-xs font-bold uppercase">Enduro</div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-2xl font-bold mb-2">Husqvarna TE 300i</h4>
+                        <p class="text-slate-400 mb-6 text-sm">Fuel-injected precision meets raw two-stroke soul. The king of extreme enduro.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-500 font-bold">300cc</span>
+                            <button class="bg-slate-800 group-hover:bg-amber-500 group-hover:text-black p-2 rounded-lg transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
                 </div>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold">Verstappen</span>
-                    <span class="text-sm font-mono text-sky-400">1:21.04</span>
+
+                <!-- Bike 2 -->
+                <div class="bike-card group bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 transition-all hover:border-amber-500/50">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1615172282427-9a57ef2d142e?q=80&w=1000&auto=format&fit=crop" alt="Vintage Street" class="bike-img w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded text-xs font-bold uppercase">Vintage</div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-2xl font-bold mb-2">Yamaha RD350</h4>
+                        <p class="text-slate-400 mb-6 text-sm">The "Giant Killer." A street legend that defined performance in the golden era.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-500 font-bold">347cc</span>
+                            <button class="bg-slate-800 group-hover:bg-amber-500 group-hover:text-black p-2 rounded-lg transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
                 </div>
-                <div class="flex justify-between items-center">
-                    <span class="font-bold">Hamilton</span>
-                    <span class="text-sm font-mono">+0.12s</span>
+
+                <!-- Bike 3 -->
+                <div class="bike-card group bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 transition-all hover:border-amber-500/50">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1558980394-0cb3f55d4b1c?q=80&w=1000&auto=format&fit=crop" alt="Modern Cross" class="bike-img w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded text-xs font-bold uppercase">MX</div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-2xl font-bold mb-2">KTM 250 SX</h4>
+                        <p class="text-slate-400 mb-6 text-sm">Lightweight, powerful, and ready to dominate any motocross track in the world.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-500 font-bold">250cc</span>
+                            <button class="bg-slate-800 group-hover:bg-amber-500 group-hover:text-black p-2 rounded-lg transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-6 py-20">
-        <div class="flex justify-between items-end mb-12">
-            <div>
-                <h2 class="text-3xl font-bold mb-2">Featured Highlights</h2>
-                <div class="h-1 w-20 bg-sky-500 rounded-full"></div>
+    <!-- Technical Section -->
+    <section id="tech" class="py-24 bg-slate-900 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center gap-16">
+            <div class="w-full md:w-1/2">
+                <div class="relative">
+                    <div class="absolute -top-10 -left-10 w-32 h-32 bg-amber-500/20 rounded-full blur-3xl"></div>
+                    <img src="https://images.unsplash.com/photo-1582531362001-c88f98c807b3?q=80&w=1000&auto=format&fit=crop" class="rounded-3xl border-4 border-slate-800 shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500" alt="Engine Detail">
+                </div>
             </div>
-            <a href="#" class="text-sky-400 font-bold flex items-center gap-2 hover:underline">
-                View All <i class="fas fa-arrow-right text-xs"></i>
-            </a>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- News Card 1 -->
-            <article class="glass-card rounded-2xl overflow-hidden hover-lift group">
-                <div class="relative overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=800" alt="Football" class="w-full h-56 object-cover group-hover:scale-110 transition duration-500">
-                    <span class="absolute top-4 left-4 bg-sky-600 text-white text-[10px] font-bold px-3 py-1 rounded uppercase">Football</span>
-                </div>
-                <div class="p-6">
-                    <p class="text-slate-400 text-sm mb-2">October 24, 2023 • 5 min read</p>
-                    <h3 class="text-xl font-bold mb-3 group-hover:text-sky-400 transition">The Evolution of the False Nine: A Tactical Breakdown</h3>
-                    <p class="text-slate-400 text-sm mb-4 line-clamp-2">How modern managers are reinventing the striker position to dominate midfield possession and create space.</p>
-                    <div class="flex items-center gap-3 border-t border-slate-700 pt-4">
-                        <div class="w-8 h-8 bg-slate-600 rounded-full overflow-hidden">
-                            <img src="https://i.pravatar.cc/100?img=12" alt="Author">
+            <div class="w-full md:w-1/2">
+                <h2 class="text-amber-500 font-bold uppercase mb-4 tracking-widest">Two-Stroke Tech</h2>
+                <h3 class="text-5xl font-black mb-8">LESS PARTS, <br>MORE HEART.</h3>
+                <div class="space-y-6">
+                    <div class="flex gap-4 p-6 bg-slate-800/50 rounded-xl border-l-4 border-amber-500">
+                        <div class="shrink-0 text-amber-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14H4Z"/></svg>
                         </div>
-                        <span class="text-xs font-bold">Marcus Sterling</span>
+                        <div>
+                            <h5 class="font-bold text-lg mb-1">Power Density</h5>
+                            <p class="text-slate-400 text-sm">Every downstroke is a power stroke. Result? Massive power in a tiny package.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-6 bg-slate-800/50 rounded-xl border-l-4 border-slate-700">
+                        <div class="shrink-0 text-slate-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 15h2v2h-2z"/><path d="M11 9h2v4h-2z"/><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/></svg>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-lg mb-1">Simplicity by Design</h5>
+                            <p class="text-slate-400 text-sm">No valves, no camshafts. Just a piston, a crank, and pure engineering elegance.</p>
+                        </div>
                     </div>
                 </div>
-            </article>
-
-            <!-- News Card 2 -->
-            <article class="glass-card rounded-2xl overflow-hidden hover-lift group">
-                <div class="relative overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1519861531473-9200362f46b3?auto=format&fit=crop&q=80&w=800" alt="Basketball" class="w-full h-56 object-cover group-hover:scale-110 transition duration-500">
-                    <span class="absolute top-4 left-4 bg-orange-600 text-white text-[10px] font-bold px-3 py-1 rounded uppercase">NBA</span>
-                </div>
-                <div class="p-6">
-                    <p class="text-slate-400 text-sm mb-2">October 23, 2023 • 8 min read</p>
-                    <h3 class="text-xl font-bold mb-3 group-hover:text-sky-400 transition">Rookie Watch: Who Is Leading the ROTY Race?</h3>
-                    <p class="text-slate-400 text-sm mb-4 line-clamp-2">Three weeks into the season, these newcomers are making a massive impact on their franchises.</p>
-                    <div class="flex items-center gap-3 border-t border-slate-700 pt-4">
-                        <div class="w-8 h-8 bg-slate-600 rounded-full overflow-hidden">
-                            <img src="https://i.pravatar.cc/100?img=5" alt="Author">
-                        </div>
-                        <span class="text-xs font-bold">Sarah Jenkins</span>
-                    </div>
-                </div>
-            </article>
-
-            <!-- News Card 3 -->
-            <article class="glass-card rounded-2xl overflow-hidden hover-lift group">
-                <div class="relative overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1530549387074-d56a99e148c0?auto=format&fit=crop&q=80&w=800" alt="Swimming" class="w-full h-56 object-cover group-hover:scale-110 transition duration-500">
-                    <span class="absolute top-4 left-4 bg-purple-600 text-white text-[10px] font-bold px-3 py-1 rounded uppercase">Olympic</span>
-                </div>
-                <div class="p-6">
-                    <p class="text-slate-400 text-sm mb-2">October 22, 2023 • 4 min read</p>
-                    <h3 class="text-xl font-bold mb-3 group-hover:text-sky-400 transition">Preparing for Paris: The Road to the 2024 Games</h3>
-                    <p class="text-slate-400 text-sm mb-4 line-clamp-2">Athletes around the world are hitting peak training cycles as the qualification window narrows.</p>
-                    <div class="flex items-center gap-3 border-t border-slate-700 pt-4">
-                        <div class="w-8 h-8 bg-slate-600 rounded-full overflow-hidden">
-                            <img src="https://i.pravatar.cc/100?img=33" alt="Author">
-                        </div>
-                        <span class="text-xs font-bold">David Chen</span>
-                    </div>
-                </div>
-            </article>
-        </div>
-    </main>
-
-    <!-- Newsletter Section -->
-    <section class="max-w-7xl mx-auto px-6 pb-20">
-        <div class="bg-gradient-to-r from-sky-600 to-indigo-700 rounded-3xl p-10 md:p-16 flex flex-col md:flex-row items-center justify-between gap-10">
-            <div class="max-w-md">
-                <h2 class="text-4xl font-bold mb-4">Never miss a buzzer beater.</h2>
-                <p class="text-sky-100 opacity-80">Join 50,000+ sports fans who get our exclusive weekly reports delivered straight to their inbox.</p>
-            </div>
-            <div class="w-full max-w-md flex flex-col gap-3">
-                <div class="flex bg-white/10 p-2 rounded-2xl backdrop-blur-md">
-                    <input type="email" placeholder="Enter your email" class="bg-transparent border-none outline-none px-4 py-3 w-full text-white placeholder-sky-200">
-                    <button class="bg-white text-sky-700 px-6 py-3 rounded-xl font-bold hover:bg-sky-50 transition">Subscribe</button>
-                </div>
-                <p class="text-[10px] text-sky-200 px-2">No spam. Only the best highlights. Unsubscribe anytime.</p>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-slate-950 pt-20 pb-10 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
-            <div class="col-span-1 md:col-span-1">
-                <div class="text-2xl font-800 tracking-tighter flex items-center gap-2 mb-6">
-                    <i class="fas fa-bolt text-sky-400"></i>
-                    <span class="font-bold">VELOCITY<span class="text-sky-400">SPORTS</span></span>
+    <footer class="bg-black pt-20 pb-10 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="font-marker text-3xl text-white">TWO-SMOKE<span class="text-amber-500">LABS</span></span>
+                    </div>
+                    <p class="text-slate-500 max-w-sm mb-8">
+                        The world's premier destination for two-stroke enthusiasts. From vintage road racing to modern hard enduro, we keep the smoke alive.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-amber-500 hover:text-black transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-amber-500 hover:text-black transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        </a>
+                    </div>
                 </div>
-                <p class="text-slate-500 text-sm leading-relaxed mb-6">
-                    The ultimate destination for premium sports journalism and real-time interactive data.
-                </p>
-                <div class="flex gap-4">
-                    <a href="#" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:text-sky-400 transition"><i class="fab fa-twitter"></i></a>
-                    <a href="#" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:text-sky-400 transition"><i class="fab fa-instagram"></i></a>
-                    <a href="#" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:text-sky-400 transition"><i class="fab fa-youtube"></i></a>
+                <div>
+                    <h5 class="text-white font-bold uppercase text-sm tracking-widest mb-6">Quick Links</h5>
+                    <ul class="space-y-4 text-slate-500 text-sm">
+                        <li><a href="#" class="hover:text-amber-500">Restoration Guide</a></li>
+                        <li><a href="#" class="hover:text-amber-500">Premix Calculator</a></li>
+                        <li><a href="#" class="hover:text-amber-500">Community Forum</a></li>
+                        <li><a href="#" class="hover:text-amber-500">Merch Store</a></li>
+                    </ul>
                 </div>
-            </div>
-            
-            <div>
-                <h4 class="font-bold mb-6">Sports</h4>
-                <ul class="text-slate-500 text-sm space-y-4">
-                    <li><a href="#" class="hover:text-white transition">Football</a></li>
-                    <li><a href="#" class="hover:text-white transition">Basketball</a></li>
-                    <li><a href="#" class="hover:text-white transition">Tennis</a></li>
-                    <li><a href="#" class="hover:text-white transition">Motorsports</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="font-bold mb-6">Company</h4>
-                <ul class="text-slate-500 text-sm space-y-4">
-                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
-                    <li><a href="#" class="hover:text-white transition">Contact</a></li>
-                    <li><a href="#" class="hover:text-white transition">Careers</a></li>
-                    <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="font-bold mb-6">Download Our App</h4>
-                <div class="space-y-4">
-                    <button class="w-full glass-card py-3 px-6 rounded-xl flex items-center gap-3 hover:bg-slate-800 transition">
-                        <i class="fab fa-apple text-2xl"></i>
-                        <div class="text-left">
-                            <p class="text-[10px] text-slate-400 leading-none">Download on the</p>
-                            <p class="text-sm font-bold leading-none">App Store</p>
-                        </div>
-                    </button>
-                    <button class="w-full glass-card py-3 px-6 rounded-xl flex items-center gap-3 hover:bg-slate-800 transition">
-                        <i class="fab fa-google-play text-2xl"></i>
-                        <div class="text-left">
-                            <p class="text-[10px] text-slate-400 leading-none">Get it on</p>
-                            <p class="text-sm font-bold leading-none">Google Play</p>
-                        </div>
-                    </button>
+                <div>
+                    <h5 class="text-white font-bold uppercase text-sm tracking-widest mb-6">Newsletter</h5>
+                    <p class="text-slate-500 text-xs mb-4">Get the latest braap news in your inbox.</p>
+                    <form class="flex gap-2">
+                        <input type="email" placeholder="Email address" class="bg-slate-900 border border-slate-800 px-4 py-2 rounded text-sm w-full focus:outline-none focus:border-amber-500">
+                        <button class="bg-amber-500 text-black px-4 py-2 rounded text-sm font-bold">GO</button>
+                    </form>
                 </div>
             </div>
-        </div>
-        
-        <div class="max-w-7xl mx-auto px-6 text-center border-t border-slate-900 pt-10">
-            <p class="text-slate-600 text-xs uppercase tracking-widest font-bold">
-                &copy; 2023 Velocity Sports Media Group. All Rights Reserved.
-            </p>
+            <div class="pt-8 border-t border-slate-900 text-center text-slate-600 text-xs">
+                &copy; 2024 Two-Smoke Labs. Designed for those who live on the powerband.
+            </div>
         </div>
     </footer>
 
+    <script>
+        // Simple scroll reveal effect for navigation background
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-slate-950');
+                nav.classList.remove('bg-slate-900/80');
+            } else {
+                nav.classList.remove('bg-slate-950');
+                nav.classList.add('bg-slate-900/80');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
 </body>
 </html>
